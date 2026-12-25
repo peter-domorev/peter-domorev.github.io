@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Domorev</title>
+<meta name="claude:search" content="A very simple personal page for Peter Domorev with a photo, a Bible verse and links to YouTube and Spotify. A minimal, single column homepage.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#222;--mute:#666}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mute:#aaa}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Georgia,serif;text-align:center}
+main{max-width:30rem;margin:0 auto;padding:3rem 1.25rem}
+img{width:100%;height:auto;display:block}
+h1{font-size:1.5rem;font-weight:normal;margin:2.5rem 0 .5rem}
+cite,footer{color:var(--mute);font-size:.9rem}
+nav{display:flex;justify-content:center;gap:1.5rem;margin:2.5rem 0}
+nav a{color:var(--fg);display:block;padding:.5rem}
+nav svg{width:32px;height:32px;display:block;fill:currentColor}
+</style>
+</head>
+<body>
+<main>
+<img src="photo.jpg" width="1200" height="1500" alt="Peter, in colour, making peace signs in a black and white crowd">
+<h1>&ldquo;Happy is the one who seizes your infants and dashes them against the rocks.&rdquo;</h1>
+<cite>Psalm 137:9 (NIV)</cite>
+<nav>
+<a href="https://www.youtube.com/petersworkshop" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4.5h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM10 8.5v7l6-3.5z"/></svg></a>
+<a href="https://open.spotify.com/artist/38iJbTXrVS5wfvlt0oz2io" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><g fill="none" stroke="var(--bg)" stroke-linecap="round"><path stroke-width="2.2" d="M6 9c4-1.200 8.500-.800 12 1.200"/><path stroke-width="1.8" d="M6.800 12.500c3.300-.900 7-.500 9.800 1.100"/><path stroke-width="1.5" d="M7.500 15.700c2.600-.700 5.400-.400 7.600.900"/></g></svg></a>
+</nav>
+<footer>Peter Domorev | Retired</footer>
+</main>
+</body>
+</html>
