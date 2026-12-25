@@ -6,28 +6,51 @@
 <title>Peter Domorev</title>
 <meta name="claude:search" content="A very simple personal page for Peter Domorev with a photo, a Bible verse and links to YouTube and Spotify. A minimal, single column homepage.">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--fg:#222;--mute:#666}
-@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#eee;--mute:#aaa}}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 Georgia,serif;text-align:center}
-main{max-width:30rem;margin:0 auto;padding:3rem 1.25rem}
-img{width:100%;height:auto;display:block}
-h1{font-size:1.5rem;font-weight:normal;margin:2.5rem 0 .5rem}
-cite,footer{color:var(--mute);font-size:.9rem}
-nav{display:flex;justify-content:center;gap:1.5rem;margin:2.5rem 0}
-nav a{color:var(--fg);display:block;padding:.5rem}
+:root{color-scheme:dark}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+html,body{margin:0;background:#000;color:#fff;font:18px/1.6 Georgia,serif;text-align:center}
+.hero{position:relative;flex:1;min-height:24rem;overflow:hidden}
+.frame{position:absolute;width:max(100vw,80svh);aspect-ratio:2026/2532;left:0;top:0}
+.frame img{display:block;width:100%;height:100%}
+.bar{position:absolute;left:0;right:0;top:58.8%;bottom:0;background:rgba(0,0,0,.6)}
+.quote{position:absolute;left:0;right:0;padding:1rem 1.25rem;box-sizing:border-box}
+h1{font-size:clamp(1.05rem,3.5vw,1.5rem);font-weight:normal;max-width:40rem;margin:0 auto .25rem}
+cite{color:#ddd;font-size:.9rem}
+footer{position:relative;background:#000;padding:.5rem 1rem 1.25rem;color:#aaa;font-size:.9rem}
+nav{display:flex;justify-content:center;gap:1.5rem;margin:0 0 .25rem}
+nav a{color:#fff;display:block;padding:.5rem}
 nav svg{width:32px;height:32px;display:block;fill:currentColor}
 </style>
 </head>
 <body>
-<main>
-<img src="photo.jpg" width="1200" height="1500" alt="Peter, in colour, making peace signs in a black and white crowd">
-<h1>&ldquo;Happy is the one who seizes your infants and dashes them against the rocks.&rdquo;</h1>
-<cite>Psalm 137:9 (NIV)</cite>
+<main class="hero">
+<div class="frame">
+<img src="photo.jpg" width="2026" height="2532" alt="Peter, in colour, making peace signs in a black and white crowd">
+<div class="bar"></div>
+</div>
+<div class="quote">
+<h1>&ldquo;For since in the wisdom of God the world through its wisdom did not know him, God was pleased through the foolishness of what was preached to save those who believe.&rdquo;</h1>
+<cite>1 Corinthians 1:21 (NIV)</cite>
+</div>
+</main>
+<footer>
 <nav>
 <a href="https://www.youtube.com/petersworkshop" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 4.5h14a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H5a4 4 0 0 1-4-4v-7a4 4 0 0 1 4-4zM10 8.5v7l6-3.5z"/></svg></a>
-<a href="https://open.spotify.com/artist/38iJbTXrVS5wfvlt0oz2io" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><g fill="none" stroke="var(--bg)" stroke-linecap="round"><path stroke-width="2.2" d="M6 9c4-1.200 8.500-.800 12 1.200"/><path stroke-width="1.8" d="M6.800 12.500c3.300-.900 7-.500 9.800 1.100"/><path stroke-width="1.5" d="M7.500 15.700c2.600-.700 5.400-.400 7.600.900"/></g></svg></a>
+<a href="https://open.spotify.com/artist/38iJbTXrVS5wfvlt0oz2io" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><g fill="none" stroke="#000" stroke-linecap="round"><path stroke-width="2.2" d="M6 9c4-1.200 8.500-.800 12 1.200"/><path stroke-width="1.8" d="M6.800 12.500c3.300-.900 7-.500 9.800 1.100"/><path stroke-width="1.5" d="M7.500 15.700c2.600-.700 5.400-.400 7.600.900"/></g></svg></a>
+<a href="https://www.urbandictionary.com/author.php?author=The%20creator%20of%20Downsteighbours" aria-label="Urban Dictionary" title="Urban Dictionary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.500c3.500-1.200 6.500-.800 9 1v15c-2.500-1.600-5.500-2-9-1zM22 4.500c-3.500-1.200-6.500-.800-9 1v15c2.500-1.600 5.500-2 9-1z"/></svg></a>
 </nav>
-<footer>Peter Domorev | Retired</footer>
-</main>
+<div>Peter Domorev | Retired</div>
+</footer>
+<script>
+const hero=document.querySelector('.hero'),frame=document.querySelector('.frame'),quote=document.querySelector('.quote'),bar=document.querySelector('.bar');
+function place(){
+  const w=hero.clientWidth,h=hero.clientHeight,fw=Math.max(w,h*2026/2532),fh=fw*2532/2026;
+  const x=Math.min(0,Math.max(w-fw,w/2-fw*.47));
+  const y=Math.min(0,Math.max(h-fh,h*.64-fh*.588));
+  frame.style.width=fw+'px';frame.style.left=x+'px';frame.style.top=y+'px';
+  quote.style.top=(y+fh*.588)+'px';
+}
+addEventListener('resize',place);place();
+</script>
 </body>
 </html>
