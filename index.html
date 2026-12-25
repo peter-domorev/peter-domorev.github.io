@@ -52,8 +52,10 @@ function place(){
   const T=h-Math.max(need,h*.36);
   // Peter (37% down the photo) sits halfway between the top of the page and the verse area,
   // enlarging the photo if that is what it takes to leave no gaps
-  const fh=Math.max(h,w*2532/2026,(h-T/2)/.63,T/2/.37),fw=fh*2026/2532;
-  const c=Math.max(T/2,fh*.062+6);
+  // in landscape, sit one forehead width (3.4% of the photo height) lower
+  const d=w>h?.034:0;
+  const fh=Math.max(h,w*2532/2026,(h-T/2)/(.63+d),T/2/(.37-d)),fw=fh*2026/2532;
+  const c=Math.max(T/2+fh*d,fh*.062+6);
   frame.style.width=fw+'px';frame.style.left=Math.min(0,Math.max(w-fw,w/2-fw*.478))+'px';
   frame.style.top=Math.min(0,Math.max(h-fh,c-fh*.37))+'px';
   quote.style.top=T+'px';
