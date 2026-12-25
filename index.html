@@ -9,12 +9,13 @@
 :root{color-scheme:dark}
 body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 html,body{margin:0;background:#000;color:#fff;font:18px/1.6 Georgia,serif;text-align:center}
-.hero{position:relative;flex:1;min-height:24rem;overflow:hidden}
+.hero{position:relative;flex:1;min-height:15rem;overflow:hidden}
 .frame{position:absolute;width:max(100vw,80svh);aspect-ratio:2026/2532;left:0;top:0}
 .frame img{display:block;width:100%;height:100%}
-.bar{position:absolute;left:0;right:0;top:58.8%;bottom:0;background:rgba(0,0,0,.6)}
-.quote{position:absolute;left:0;right:0;padding:1rem 1.25rem;box-sizing:border-box}
-h1{font-size:clamp(1.05rem,3.5vw,1.5rem);font-weight:normal;max-width:40rem;margin:0 auto .25rem}
+.frame .wave{position:absolute;inset:0;pointer-events:none}
+.quote{z-index:1;position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;justify-content:center;padding:0 1.25rem;box-sizing:border-box}
+.quote::before{content:"";position:absolute;left:0;right:0;top:-48px;bottom:0;z-index:-1;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.46) 48px,rgba(0,0,0,.84) 96px)}
+h1{font-size:clamp(.85rem,min(3.9vw,3.2vh),1.5rem);font-weight:normal;max-width:40rem;margin:0 auto .25rem}
 cite{color:#ddd;font-size:.9rem}
 footer{position:relative;background:#000;padding:.5rem 1rem 1.25rem;color:#aaa;font-size:.9rem}
 nav{display:flex;justify-content:center;gap:1.5rem;margin:0 0 .25rem}
@@ -26,7 +27,7 @@ nav svg{width:32px;height:32px;display:block;fill:currentColor}
 <main class="hero">
 <div class="frame">
 <img src="photo.jpg" width="2026" height="2532" alt="Peter, in colour, making peace signs in a black and white crowd">
-<div class="bar"></div>
+<img class="wave" src="colour.jpg" alt="">
 </div>
 <div class="quote">
 <h1>&ldquo;For since in the wisdom of God the world through its wisdom did not know him, God was pleased through the foolishness of what was preached to save those who believe.&rdquo;</h1>
@@ -44,13 +45,40 @@ nav svg{width:32px;height:32px;display:block;fill:currentColor}
 <script>
 const hero=document.querySelector('.hero'),frame=document.querySelector('.frame'),quote=document.querySelector('.quote'),bar=document.querySelector('.bar');
 function place(){
-  const w=hero.clientWidth,h=hero.clientHeight,fw=Math.max(w,h*2026/2532),fh=fw*2532/2026;
-  const x=Math.min(0,Math.max(w-fw,w/2-fw*.47));
-  const y=Math.min(0,Math.max(h-fh,h*.64-fh*.588));
-  frame.style.width=fw+'px';frame.style.left=x+'px';frame.style.top=y+'px';
-  quote.style.top=(y+fh*.588)+'px';
+  const w=hero.clientWidth,h=hero.clientHeight;
+  // where the verse area starts: at least what the verse needs
+  quote.style.top='auto';
+  const need=quote.scrollHeight+Math.min(64,h*.08);
+  const T=h-Math.max(need,h*.36);
+  // Peter (37% down the photo) sits halfway between the top of the page and the verse area,
+  // enlarging the photo if that is what it takes to leave no gaps
+  const fh=Math.max(h,w*2532/2026,(h-T/2)/.63,T/2/.37),fw=fh*2026/2532;
+  const c=Math.max(T/2,fh*.062+6);
+  frame.style.width=fw+'px';frame.style.left=Math.min(0,Math.max(w-fw,w/2-fw*.478))+'px';
+  frame.style.top=Math.min(0,Math.max(h-fh,c-fh*.37))+'px';
+  quote.style.top=T+'px';
 }
 addEventListener('resize',place);place();
+document.fonts.ready.then(place);
+// on arrival the photo is in colour for 1 second, then the colour pulls back into Peter and stays there
+const wave=document.querySelector('.wave');
+const HOLD=1000,BACK=2200;
+let start=null;
+function step(now){
+  if(start===null)start=now;
+  const t=now-start;
+  if(t>=HOLD+BACK){wave.style.visibility='hidden';return;}
+  if(t>HOLD){
+    const fw=frame.offsetWidth,fh=frame.offsetHeight,cx=fw*.478,cy=fh*.37;
+    const max=Math.hypot(Math.max(cx,fw-cx),Math.max(cy,fh-cy)),soft=fw*.08;
+    const r=(1-(t-HOLD)/BACK)*(max+soft);
+    const m=`radial-gradient(circle at ${cx}px ${cy}px,#000 ${Math.max(0,r-soft)}px,transparent ${r}px)`;
+    wave.style.maskImage=wave.style.webkitMaskImage=m;
+  }
+  requestAnimationFrame(step);
+}
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)wave.style.visibility='hidden';
+else (wave.complete?Promise.resolve():new Promise(r=>wave.onload=wave.onerror=r)).then(()=>requestAnimationFrame(step));
 </script>
 </body>
 </html>
